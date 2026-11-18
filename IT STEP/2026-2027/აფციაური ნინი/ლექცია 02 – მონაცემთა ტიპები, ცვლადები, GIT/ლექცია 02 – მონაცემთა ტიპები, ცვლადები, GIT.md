@@ -345,3 +345,209 @@ print(count)
 
 ![[Pasted image 20261118125926.png|765]]
 
+
+ცვლადებს უნდა დავარქვათ აზრობრივი სახელები...
+
+ცვლადების სახელწოდებებზე არსებობს დეველოპერთა შეთანხმება...
+
+`main.py`
+
+```python
+### ცვლადების სახელები
+
+# არასწორი სახელები – შეცდომა / ERROR
+# user age = 28
+# user-age = 15
+
+
+# ცვლადის სწპრი სახელები
+# user_age = 54         # snake_case
+# userAge = 20          # camelCase
+# FirstName = 'Alex'    # PascalCase
+
+
+# აკრძალული სახელები
+import keyword
+
+print(keyword.kwlist)
+```
+
+![[Pasted image 20261118174318.png]]
+
+---
+
+![[Pasted image 20261118174422.png|766]]
+
+მონაცემთა ტიპების გარდაქმნა – `Casting`...
+
+![[Pasted image 20261118175103.png]]
+
+---
+
+ტერმინალიდან ინფორმაციის შეტანა ხდება `input()` ფუნქციის გამოყენებით
+
+`main.py`
+
+```python
+# input("Entyer a number")
+
+num1 = input("Enter a num1: ")
+num2 = input("Enter a num2: ")
+
+print(num1, num2)
+print(num1 + num2, "\n")
+
+print(type(num1))
+print(type(num2))
+```
+
+![[Pasted image 20261118180432.png]]
+
+---
+
+ჩვენი მიზანია შეტანილი სტრიქონები გარდავქმნათ რიცხვებად
+
+`main.py`
+
+```python
+num1 = eval(input("Enter a num1: "))
+num2 = eval(input("Enter a num2: "))
+
+num1 = eval(num1)
+
+print(num1, num2)
+print(num1 + num2, "\n")
+
+print(type(num1))
+print(type(num2))
+```
+
+![[Pasted image 20261118181303.png]]
+
+---
+
+`main.py`
+
+```python
+num1 = input("Enter a num1: ")
+num2 = input("Enter a num2: ")
+
+num1 = eval(num1)
+num2 = eval(num2)
+
+print(num1, num2)
+print(num1 + num2, "\n")
+
+print(type(num1))
+print(type(num2))
+```
+
+![[Pasted image 20261118181430.png]]
+
+---
+
+უფრო მოკლედაც შეიძლება ჩავწეროთ
+
+`main.py`
+
+```python
+num1 = input("Enter a num1: ")
+num2 = input("Enter a num2: ")
+
+num1 = eval(num1)
+num2 = eval(num2)
+
+print(num1, num2)
+print(num1 + num2, "\n")
+
+print(type(num1))
+print(type(num2))
+```
+
+![[Pasted image 20261118181606.png]]
+
+---
+
+### GIT-ის ინსტალაცია
+
+გადმოვწეროთ `Git`-ის საინსტალაციო: ბრაუზერში ავკრიფოთ `git install`, გადავიდეთ `windows` ჩანართში და ჩამოვტვირთოთ `Standalone Installer -> Git for Windows/x64 Setup. `
+
+![[Pasted image 20261118182740.png]]
+
+გავუშვათ საინსტალაციო
+
+![[Pasted image 20261118183248.png]]
+
+![[Pasted image 20261118183428.png|1089]]
+
+![[Pasted image 20261118183507.png|1094]]
+
+![[Pasted image 20261118183545.png|1097]]
+
+![[Pasted image 20261118183622.png|1098]]
+
+![[Pasted image 20261118183656.png|1099]]
+
+![[Pasted image 20261118183739.png|1098]]
+
+![[Pasted image 20261118183815.png|1102]]
+
+![[Pasted image 20261118183847.png]]
+
+
+`vs code`-ში შევცვალოთ ტერმინალი `PowerShell ===> Git Bash` (დავაყენოთ ნაგულისხმვად – `Default`)
+
+დავრეგისტრირდეთ `github`-ზე და შევქმნათ რეპოზიტორია.
+
+![[Pasted image 20261118192106.png]]
+
+![[Pasted image 20261118192920.png]]
+
+აქ წერია თანმიმდევრობა, თუ რა უნდა გავაკეთოთ იმისათვის, რომ ჩვენი ლოკალური რეპოზიტორია ავტვირთოთ მისამართზე, რომელსაც ვხედავთ.
+
+ეს ეტაპებია:
+1. `git init`
+2. `README.md` არ გვინდა
+3. პროექტში უნდა გვქონდეს ერთი კომიტი მაინც, რათა შეგვეძლოს ლოკალური რეპოზიტორია ავტვირთოთ დისტანციურ რეპოზიტორიაზე
+4. ჩვენს პროექტში `branch` განშტოებას ჰქვია `master`. შეიძლება დავტოვოთ როგორც არის, მაგრამ `github` გვთავაზობს `default` ბრენჩი გადავიყვანოთ `main`-ზე.`
+
+![[Pasted image 20261118222338.png]]
+![[Pasted image 20261118222604.png]]
+![[Pasted image 20261118222751.png]]
+![[Pasted image 20261118222830.png]]
+
+---
+
+`github`-მა შესაძლოა ბრაუზერის აუტენტიფიკაცია მოითხოვოს, დავეთანხმოთ.
+
+როგორც ხედვთ ყველაფერმა წარმატებით ჩაიარა. განვაახლოთ ბრაუზერი და დავინახავთ ჩვენს რეპოზიტორიას ატვირთული ფაილებით.
+
+შეგვიძლია თითოეული მათგანის შიგთავსი ვნახოთ. დავაწკაპუნოთ სახელზე და გაიხსნება.
+
+ასევე ვხედავთ ცვლილებებს რამდენი წამის, წუთის, საათის და ა.შ. მოხდა. ტერმინალში ავკრიფოთ `git log` და დაახლოებით იგივე ინფორმაციას ვნახავთ.
+
+![[Pasted image 20261118223247.png]]
+
+---
+
+ახლა დავამატოთ `.gitignore` ფაილი.
+
+`.gitignore`
+
+```python
+.venv/
+.idea/
+__pycache__
+```
+
+![[Pasted image 20261118224318.png]]
+![[Pasted image 20261118224400.png]]
+
+განვაახლოთ ბრაუზერი.... `.gitignore` ფაილია ატვირთულია
+
+
+![[Pasted image 20261118224449.png]]
+
+---
+
+შეგვიძლია იგივე `vs code`-ითაც გავაკეთოთ.
