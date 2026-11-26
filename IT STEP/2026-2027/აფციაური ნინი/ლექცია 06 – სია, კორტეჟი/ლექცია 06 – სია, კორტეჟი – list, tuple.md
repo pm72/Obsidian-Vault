@@ -95,6 +95,10 @@ print(mixed_lst, "\n")
 
 ---
 
+სიაში შესაძლებელია სცადასხვა ტიპის მონაცემები მოვათავსოთ: მთელი, ათწილადი, სტრიქონი, სია და ა.შ.
+
+სიის ელემენტებს ვწვდებით შესაბამისი ინდექსით, როგორც სტრიქონების შემთხვევაში.
+
 `lists.py`
 
 ```python
@@ -107,10 +111,75 @@ print(my_list[1], type(my_list[1]), id(my_list[1]))
 print(my_list[2], type(my_list[2]), id(my_list[2]))
 print(my_list[-1], type(my_list[-1]), id(my_list[-1]), "\n")
 
+# print(my_list[10])    # IndexError: list index out of range
+
 print(my_list[2][0], type(my_list[2][0]), id(my_list[2][0]), "\n")
 ```
 
 ![[Pasted image 20261126125819.png]]
+
+---
+
+* ***ჭრები სიაში – List slicing
+
+ჭრებიც ზუსტად ისევე გამოიყენება, როგორც სტრიქონებში
+
+`lists.py`
+
+```python
+# ჭრები სიაში – List slicing
+
+lst = [12, 8, 45, 109, 23, 61, 4, 11, 7, 69, 18]
+
+print(lst[0:5])
+print(lst[:5])
+print(lst[5:])
+print(lst[3:8])
+print(lst[::2])
+print(lst[::-1])
+print(lst[::-3])
+print(lst[-2:3:-1])
+```
+
+![[Pasted image 20261126195446.png]]
+
+---
+
+სიები წარმოადგენენ ცვლად მონაცემთა ტიპებს.
+
+მოდით, სტრიქონებზე ვნახოთ...
+
+`list.py`
+
+```python
+# სტრიქონები წარმოადგენენ უცლელ მონაცემთა ტიპებს
+
+name = "Python"
+print(name, id(name)) 
+
+name = name.lower()
+print(name, id(name)) 
+```
+
+![[Pasted image 20261126211539.png]]
+
+---
+
+რადიკალურად განსხვავებული სიტუაცია გვაქვს სიების შემთხვევაში
+
+`list.py`
+
+```python
+# რადიკალურად განსხვავებული სიტუაცია გვაქვს სიების შემთხვევაში
+
+numbers = [15, 21, 14, 87, 16, 2, 37]
+print(numbers, id(numbers))
+
+numbers.append(10)
+print(numbers, id(numbers))
+```
+
+![[Pasted image 20261126212035.png]]
 
 ---
 
