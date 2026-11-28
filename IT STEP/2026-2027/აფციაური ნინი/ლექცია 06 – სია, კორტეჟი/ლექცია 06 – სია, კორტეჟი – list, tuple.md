@@ -54,7 +54,7 @@ for i in range(1, 10):
 
 ### სია – list
 
-* ***ცარიელი სია
+#### ცარიელი სია
 
 `lists.py`
 
@@ -74,7 +74,7 @@ print(type(empty_lst), "\n")
 
 ---
 
-* ***სიის შექმნა
+#### სიის შექმნა
 
 `lists.py`
 
@@ -95,7 +95,7 @@ print(mixed_lst, "\n")
 
 ---
 
-სიაში შესაძლებელია სცადასხვა ტიპის მონაცემები მოვათავსოთ: მთელი, ათწილადი, სტრიქონი, სია და ა.შ.
+სიაში შესაძლებელია სხვადასხვა ტიპის მონაცემები მოვათავსოთ: მთელი, ათწილადი, სტრიქონი, სია და ა.შ.
 
 სიის ელემენტებს ვწვდებით შესაბამისი ინდექსით, როგორც სტრიქონების შემთხვევაში.
 
@@ -120,7 +120,7 @@ print(my_list[2][0], type(my_list[2][0]), id(my_list[2][0]), "\n")
 
 ---
 
-* ***ჭრები სიაში – List slicing
+#### ჭრები სიაში – List slicing
 
 ჭრებიც ზუსტად ისევე გამოიყენება, როგორც სტრიქონებში
 
@@ -170,16 +170,738 @@ print(name, id(name))
 `list.py`
 
 ```python
-# რადიკალურად განსხვავებული სიტუაცია გვაქვს სიების შემთხვევაში
-
 numbers = [15, 21, 14, 87, 16, 2, 37]
 print(numbers, id(numbers))
 
 numbers.append(10)
-print(numbers, id(numbers))
+print(numbers, id(numbers), "\n")
+
+
+fruits = ['apple', 'cherry', 'orange', 'banana']
+print(fruits, id(fruits))
+
+fruits[0] = 'kiwi'
+print(fruits, id(fruits))
 ```
 
-![[Pasted image 20261126212035.png]]
+![[Pasted image 20261128123757.png]]
+
+---
+
+#### სიის მეთოდები
+
+##### სიის სიგრძე – ელემენტების რაოდენობა – `len()`
+
+`lists.py`
+
+```python
+# სიის სიგრძე – ელემენტების რაოდენობა – len()
+
+arr = [100, 2, 3, 4, 9, 11, 50]
+print(len(arr))
+```
+
+![[Pasted image 20261128125152.png]]
+
+---
+
+##### ელემენტის ჩამატება სიაში. მეთოდები: `.append(), .insert(), extend()`
+
+`lists.py`
+
+```python
+# ელემენტის ჩამატება სიაში. მეთოდები: .append(), .extend(), .insert()
+
+arr1 = [100, 2, 3, 4, 9, 11, 50]
+print(arr1, "\n")
+
+arr1.append("200")
+print(arr1, "\n")
+
+arr1.append([200, 10, "text"])
+print(arr1, "\n")
+
+arr1.extend([1, 2, 3])
+# arr1 += [1, 2, 3]
+print(arr1, "\n")
+
+arr1.insert(2, 56)
+print(arr1, "\n")
+
+arr1.insert(0, "start")
+arr1.insert(-1, True)
+arr1.insert(len(arr1), True)
+print(arr1, "\n")
+```
+
+![[Pasted image 20261128125447.png]]
+
+---
+
+ელემენტის წაშლა სიიდან. მეთოდები: `.remove(), .pop()`, ოპერატორი `del`
+
+* ***სიის გასუფთავება. მეთოდი `.clear()`
+
+`lists.py`
+
+```python
+# ელემენტის წაშლა სიიდან. მეთოდები: .remove(), .pop(), ოპერატორი del
+# სიის გასუფთავება. მეთოდი .clear()
+
+# .remove()
+arr1 = ['start', 100, 2, 56, 3, 4, 9, 11, 50, '200', [200, 10, 'text'], 1, 2, True, 3, True] 
+
+arr1.remove(9)
+print(arr1)
+
+# წავშალოთ ელემენტი 'text'
+# arr1.remove('text')  # ValueError: list.remove(x): x not in list
+arr1[9].remove('text')
+print(arr1, "\n")
+
+
+# რეალურად ასე უნდა ჩავწეროთ
+for i in arr1:
+  if type(i) == list and 'text' in i:
+    i.remove('text')
+
+print(arr1, "\n")
+
+
+# .pop()
+popped_element = arr1.pop()
+print(arr1)
+print(popped_element, "\n")
+
+arr1.pop(0)
+print(arr1, "\n")
+
+
+# del
+del arr1[5]
+print(arr1, "\n")
+
+del arr1
+# print(arr1)  # NameError: name 'arr1' is not defined
+
+
+# .clear()
+arr1 = ['start', 100, 2, 56, 3, 4, 9, 11, 50, '200', [200, 10, 'text'], 1, 2, True, 3, True] 
+
+arr1.clear()
+print(arr1)
+```
+
+![[Pasted image 20261128132505.png]]
+
+---
+
+##### სიის სხვადასხვა მეთოდები
+
+* ***მეთოდები: `.min(), max(), .sum()`
+
+`lists.py`
+
+```python
+# სიის სხვადასახვა მეთოდები
+
+# მეთოდები: .min(), max(), .sum()
+
+nums = [3, 10, 7, 2, 11, 1, 15, 11]
+
+print(len(nums))
+print(min(nums))
+print(max(nums))
+print(sum(nums))
+print(sum(nums) / len(nums))
+```
+
+![[Pasted image 20261128134451.png]]
+
+---
+
+* ***მეთოდი `.index()`
+
+`lists.py`
+
+```python
+# მეთოდი .index()
+
+arr1 = ['start', 100, 2, 56, 3, 4, 11, 50, '200', True, [200, 10, 'text'], 'paata']
+
+print(arr1.index(11))
+print(arr1.index(True))
+# print(arr1.index(False))  # ValueError: False is not in list
+
+if False in arr1:
+  print(arr1.index(False))
+else:
+  print("Element not found")
+```
+
+![[Pasted image 20261128134902.png]]
+
+---
+
+* ***მეთოდი `.count()`
+
+`lists.py`
+
+```python
+# მეთოდი .count()
+
+arr = [1, 2, 3, 4, 4, 5]
+
+print(arr.count(4))
+print(arr.count(2))
+print(arr.count(0))
+print(arr.count("text"))
+```
+
+![[Pasted image 20261128135053.png]]
+
+---
+
+* ***სიის დუბლირება. მეთოდები `.copy(), .deepcopy()`
+
+`lists.py`
+
+```python
+# სიის დუბლირება
+
+arr1 = ['start', 100, 2, 56, 3, 4, 11, 50, '200', True, [200, 10, 'text'], 'paata']
+arr2 = arr1
+
+print(arr1, id(arr1))
+print(arr2, id(arr2), "\n")
+
+arr2.pop()
+print(arr1)
+print(arr2, "\n\n")
+
+
+arr2 = arr1.copy()   # arr2 = arr1[:]
+print(arr1, id(arr1))
+print(arr2, id(arr2), "\n")
+
+arr2.pop()
+
+print(arr1)
+print(arr2)
+```
+
+![[Pasted image 20261128141503.png]]
+
+---
+
+აქ გვაქვს ერთი მნიშვნელოვანი ფაქტი:
+
+`.copy()` მეთოდი ზედაპირულ ასლს ქმნის...
+
+`lists.py`
+
+```python
+# მეთოდი copy.deepcopy()
+
+arr1 = ['start', 100, 2, 56, 3, 4, 11, 50, '200', True, [200, 10, 'text'], 'paata']
+
+arr2 = arr1.copy()    # arr2 = arr1[:]
+
+# arr2[10] = 0
+del arr2[10][-1]
+
+print(arr1)
+print(arr2)
+```
+
+![[Pasted image 20261128154457.png]]
+
+---
+
+ასეთი რამ რომ არ მოხდეს სააჭორია `deepcopy()` ფუნქციის გამოყენება
+
+`lists.py`
+
+```python
+# ასეთი რამ რომ არ მოხდეს სააჭორია deepcopy() ფუნქციის გამოყენება
+
+# import copy
+from copy import deepcopy
+
+arr1 = ['start', 100, 2, 56, 3, 4, 11, 50, '200', True, [200, 10, 'text'], 'paata']
+
+arr2 = deepcopy(arr1)    # arr2 = arr1[:]
+
+# arr2[10] = 0
+del arr2[10][-1]
+
+print(arr1)
+print(arr2)
+```
+
+![[Pasted image 20261128154952.png]]
+
+---
+
+* ***სიის შებრუნება. მეთოდები: `.reverse(), reversed()`
+
+`lists.py`
+
+```python
+# სიის შებრუნება. მეთოდები .reverse(), reversed()
+
+arr = [1, 2, 3, 4, 4, 5]
+
+arr.reverse()
+print(arr, "\n")
+
+
+arr = [1, 2, 3, 4, 4, 5]
+print(reversed(arr))
+print(*reversed(arr))
+print(list(reversed(arr)), "\n")
+
+print(arr, "\n")
+
+arr_reversedf = list(reversed(arr))
+print(arr_reversed, "\n")
+
+
+arr1 = [1, 2, 3, 4, 4, 5]
+arr2 = arr1[::-1]
+
+print(arr1)
+print(arr2)
+```
+
+![[Pasted image 20261128141246.png]]
+
+---
+
+* ***სიის სორტირება. მეთოდები: `.sort(), sorted()`
+
+`lists.py`
+
+```python
+# სიის სორტირება. მეთოდები: .sort(), sorted()
+
+arr = [17, 12, 21, 8, 13, 4, 11, 16]
+print(arr, "\n")
+
+arr.sort()
+print(arr)
+
+arr.sort(reverse=True)
+print(arr, "\n\n")
+
+
+arr = [17, 12, 21, 8, 13, 4, 11, 16]
+print(arr, "\n")
+
+print(sorted(arr))
+print(sorted(arr, reverse=True), "\n")
+
+sorted_arr = sorted(arr)
+print(sorted_arr)
+
+sorted_arr = sorted(arr, reverse=True)
+print(sorted_arr)
+```
+
+![[Pasted image 20261128142333.png]]
+
+---
+
+* ***სიის სორტირება. მეთოდები: `.sort(), sorted()`. არგუმენტი `key`
+
+`lists.py`
+
+```python
+# სიის სორტირება. მეთოდები: .sort(), sorted()  არგუმენტი key
+
+# ==========> .sort() <==========
+arr = [17, 40, 12, 21, 8, 13, 4, 11, 16, 31]
+
+print("\n  Method .sort()")
+print("=" * 42)
+
+arr.sort()
+print(" ", arr)
+
+
+# რიცხვები დავალაგოთ ციფრთა ჯამის მიხედვით ზრდადობით, კლებადობით
+# arr.sort(key=lambda x: sum(int(y) for y in str(x)))
+arr.sort(key=lambda x: (sum(int(y) for y in str(x)), x))  # ყველა ვარიანტში სწორია
+print(" ", arr)
+
+arr.sort(key=lambda x: (sum(int(y) for y in str(x)), x), reverse=True)
+print(" ", arr, "\n\n")
+
+
+# ==========> sorted() <==========
+arr = [17, 40, 12, 21, 8, 13, 4, 11, 16, 31]
+
+print("  Function sorted()")
+print("=" * 42)
+
+sorted_arr = sorted(arr)
+print(" ", sorted_arr)
+
+sorted_arr = sorted(arr, key=lambda x: (sum(int(y) for y in str(x)), x))
+print(" ", sorted_arr)
+
+sorted_arr = sorted(arr, key=lambda x: (sum(int(y) for y in str(x)), x), reverse=True)
+print(" ", sorted_arr, "\n\n")
+```
+
+![[Pasted image 20261128150039.png]]
+
+---
+
+`lists.py`
+
+```python
+# არგუმენტი key
+
+# ==========> .sort() <==========
+names = ['John', 'Jack', 'Lora', 'Michael', 'Jenifer', 'Mike', 'Lee', 'ann', 'Andrew', 'Barby']
+
+print("\n  Method .sort()")
+print("=" * 91)
+
+names.sort()
+print(" ", names)
+
+names.sort(key=lambda name: name.lower())
+print(" ", names)
+
+names.sort(key=lambda name: (len(name), name.lower()))
+print(" ", names)
+
+names.sort(key=lambda name: (len(name), name.lower()), reverse=True)
+print(" ", names, "\n\n")
+
+
+# ==========> sorted() <==========
+names = ['John', 'Jack', 'Lora', 'Michael', 'Jenifer', 'Mike', 'Lee', 'ann', 'Andrew', 'Barby']
+
+print("  Function sorted()")
+print("=" * 91)
+
+sorted_names = sorted(names)
+print(" ", sorted_names)
+
+sorted_names = sorted(names, key=lambda name: name.lower())
+print(" ", sorted_names)
+
+sorted_names = sorted(names, key=lambda name: (len(name), name.lower()))
+print(" ", sorted_names)
+
+sorted_names = sorted(names, key=lambda name: (len(name), name.lower()), reverse=True)
+print(" ", sorted_names, "\n\n")
+```
+
+![[Pasted image 20261128151409.png]]
+
+---
+
+### კორტეჟი – tuple
+
+#### ცარიელი კორტეჟი
+
+`tuples.py`
+
+```python
+# კორტეჟი – tuple
+
+# შევქმნათ ცარიელი კორტეჟი
+
+empty_tuple = ()
+print(empty_tuple)
+```
+
+![[Pasted image 20261128155755.png]]
+
+---
+
+#### მონაცემები შეტანა კორტეჟში
+
+
+ახლა, კორტეჟში მონაცემები მოვათავსოთ...
+
+`tuples.py`
+
+```python
+# ახლა, კორტეჟში მონაცემები მოვათავსოთ...
+
+test_tuple = (1, "Hello", .5)
+
+print(test_tuple)
+print(test_tuple[1])
+print(test_tuple[2])
+```
+
+![[Pasted image 20261128155958.png]]
+
+---
+
+როგორც ვიცით, სიის ელემენტის შეცვლა შეგვიძლია...
+
+`tuples.py`
+
+```python
+# როგორც ვიცით, სიის ელემენტის შეცვლა შეგვიძლია...
+
+arr = [1, "Hello", .5]
+arr[1] = 'Hi'
+
+print(arr)
+```
+
+![[Pasted image 20261128160354.png]]
+
+---
+
+მაგრამ კორტეჟის შემთხვევაში ეს დაუშვებელია.
+
+`tuples.py`
+
+```python
+# მაგრამ კორტეჟის შემთხვევაში ეს დაუშვებელია.
+
+test_tuple = (1, "Hello", .5)
+test_tuple[1] = 'Hi'    # TypeError: 'tuple' object does not support item assignment
+```
+
+![[Pasted image 20261128160513.png]]
+
+---
+
+კორტეჟი მონაცემთა უცვლელი ტიპია. შეიქმნა ერთხელ და ვეღარ შევცვლით.
+
+მას აქვს საკმაოდ შეზღუდული მეთოდები. ვერ დავამატებთ, ვერ წავშლით, ვერ შევცლით მის ელემენტებს. მას აქვს მხოლოდ ორი მეთოდი: `.count() .index()`. ასევე შეგვიძლია `len()` ფუნქციის გამოყენება – დავთვალოთ ელემენტების რაოდენობა.
+
+თუ მაინცდამაინც შეცვლა გვინდა მოვიქცეთ ასე: `list()` ფუნქციით გარდავქმნათ სიაში, გავაკეთოთ შესაბამისი მოქმედებები გარდაქმნილ სიაზე და საბოლოოდ ისევ გარდავქმნათ კორტეჟად `tuple()` ფუნქციით.
+
+`tuples.py`
+
+```python
+users = ('admin',)
+print(users)
+
+users = list(users)
+
+users.append('linda55')
+users.append('paola89')
+users.append('sulamita')
+
+users = tuple(users)
+
+print(users)
+```
+
+![[Pasted image 20261128162035.png]]
+
+---
+
+თუ კორტეჯში ელემენტად გვაქვს სია, მაშინ ამ სიის შეცვლა შეგვიძლია.
+
+`tuples.py`
+
+```python
+test_tuple = (1, "Hello", .5, [1, 2, 3, 4])
+print(test_tuple[-1], id(test_tuple))
+
+# test_tuple[-1] = 10   # TypeError: 'tuple' object does not support item assignment
+test_tuple[-1][1] = 10
+
+print(test_tuple, id(test_tuple))
+```
+
+![[Pasted image 20261128162334.png]]
+
+---
+
+#### ციკლები და კორტეჟი
+
+`tuples.py`
+
+```python
+fruits_tuple = ('apple', 'Orange', 'banana', 'chery')
+
+for fruit in fruits_tuple:
+  print(fruit.title())
+
+print()
+
+fruits_list = ['apple', 'Orange', 'banana', 'chery']
+
+for fruit in fruits_list:
+  print(fruit.title())
+```
+
+![[Pasted image 20261128163959.png]]
+
+---
+
+#### განფუთვა – unpacking
+
+`tuples.py`
+
+```python
+# განფუთვა – unpacking
+
+student = ("giorgi", 20, "Tbilisi")
+name, age, city = student
+
+print("name:", name)
+print("age:", age)
+print("city:", city)
+```
+
+![[Pasted image 20261128164739.png]]
+
+---
+
+`tuples.py`
+
+```python
+students = (
+  ('Giorgi', 20, 'Tbilisi'),
+  ('Linda', 23, 'Batumi'),
+  ('Kato', 19, 'Kutaisi'),
+  ('Kote', 22, 'Telavi'),
+)
+
+for student in students:
+  print(student)
+
+print()
+
+for name, age, city in students:
+  print(name)
+  print(age)
+  print(city, "\n")
+```
+
+![[Pasted image 20261128165816.png]]
+
+---
+
+### სიის ჩართულობა – List Comprehension
+
+`lists.py`
+
+```python
+# სიის ჩართულობა – List Comprehension
+
+nums = []
+
+for i in range(1, 11):
+  nums.append(i)
+
+  # print(nums)
+
+print(nums)
+```
+
+![[Pasted image 20261128170423.png]]
+
+---
+
+შემიძლია უფრო მარტივად, ერთ ხაზზე ჩავწერო. ამას სიის ჩართულობა – `List comprehension` ეწოდება.
+
+`lists.py`
+
+```python
+nums = [i for i in range(1, 10)]
+print(nums, "\n")
+
+squares = [i ** 2 for i in range(1, 10)]
+print(squares, "\n")
+
+evens = [i for i in range(1, 10) if i % 2 == 0]
+print(evens, "\n")
+
+odds = [i for i in range(1, 10) if i % 2 == 1]
+print(odds)
+```
+
+![[Pasted image 20261128171438.png]]
+
+---
+
+#### კორტეჟის ჩართულობა – tuple comprehension
+
+`tuple.py`
+
+```python
+# კორტეჟის ჩართულობა – tuple comprehension
+
+args = range(4, 59, 3)
+
+nums = tuple(i for i in args if i % 2)
+print(nums)
+
+nums = tuple(i for i in args if i % 3 == 0)
+print(nums)
+
+nums = tuple(i for i in args if i % 3 == 1)
+print(nums)
+
+nums = tuple(i for i in args if i % 3 == 2)
+print(nums)
+```
+
+![[Pasted image 20261128172640.png]]
+
+---
+
+`tuple.py`
+
+```python
+cells = tuple((row, col) for row in range(1, 4) for col in range(1, 3))
+
+print(cells)
+```
+
+![[Pasted image 20261128173720.png]]
+
+---
+
+`tuple.py`
+
+```python
+cells = tuple((row, col) for row in range(1, 4) for col in range(1, 3))
+
+print(cells, "\n")
+
+for i, cell in enumerate(cells, 1):
+  if i % 2:
+    print(cell, end='\t')
+  else:
+    print(cell)
+```
+
+![[Pasted image 20261128174736.png]]
+
+---
+
+`tuple.py`
+
+```python
+cells = tuple((row, col) for row in range(1, 8) for col in range(1, 7))
+
+print(cells, "\n")
+
+for i, cell in enumerate(cells, 1):
+  if i % 6:
+    print(cell, end='\t')
+  else:
+    print(cell)
+```
+
+![[Pasted image 20261128174933.png]]
 
 ---
 
