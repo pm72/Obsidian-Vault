@@ -187,7 +187,7 @@ except:
 
 შეიძლება თუ არა `if .. else`-ით გავაკეთოთ იგივე?
 
-შეიძლება, მაგრამ ყველა ხაზზე მოგვიწევს შეოწმებები და ძალიან გრძელი კოდი გამოვა, კოდის აღქმა საგრძნობლად გაძნელდება.
+შეიძლება, მაგრამ ყველა ხაზზე მოგვიწევს შემოწმებების ჩაწერა და ძალიან გრძელი კოდი გამოვა, კოდის აღქმა საგრძნობლად გაძნელდება.
 
 არის მომენტები სადაც შეიძლება `if .. else`-ის გამოყენება, მაგრამ არა ამ შემთხვევაში.
 
@@ -195,7 +195,7 @@ except:
 
 ჩვენი კოდი მაინც არ არის სრულყოფილი. კი გვაქვს გათვალისწინებული შეცდომები, მაგრამ გამონაკლისები ბევრია და ჯობია ყველა სათითაოდ აღვწეროთ. მაგ.: ნულზე გაყოფის შეცდომა ცალკე ბლოკში იყოს, `ValueError` – ცალკე და ა.შ. ასეთი მიდგომა გაამარტივების პროგრამის აღქმას.
 
-ჩვენს შემთხვევაში ყველა სახის შეცდომას დაჭერისას მხოლოდ ერთი პასუხი გვაქვს: `Something went wrong` .
+ჩვენს შემთხვევაში ყველა სახის შეცდომის დაჭერისას მხოლოდ ერთი პასუხი გვაქვს: `Something went wrong` .
 
 არის კიდევ ასეთი ტიპის შეცდომა: `KeyboardInterrupt` – როცა იძულებით ვაჩერბთ ტერმინალიდან.
 
@@ -533,7 +533,50 @@ else:
 
 ---
 
+შეიძლება, უფრო სწორად `print(result)` გადავიტანოთ `else` ბლოკში, რაც ლოგიკურად სწორია. გამოთვლა დამთავრდება  და შედეგი იბეჭდება. ეს არის ყველაზე ბოლო მოქმედება. ამიტომ გამოსატან ინფორმაციას ვათავსებთ `else` ბლოკში. 
+
+`main.py`
+
+```python
+try:
+  number1 = eval(input("Enter a number1: "))
+  number2 = eval(input("Enter a number2: "))
+
+  result = number1 / number2  
+except Exception as e:
+  print(e)
+else:
+  print(result)
+  print("Everything is fine")
+```
+
+![[Pasted image 20261201223124.png]]
+
+---
+
 #### finaly
+
+
+```python
+# finally
+
+try:
+  number1 = eval(input("Enter a number1: "))
+  number2 = eval(input("Enter a number2: "))
+
+  result = number1 / number2
+except Exception as e:
+  print(e)
+else:
+  print("Everything is fine")
+finally:
+  print(result)
+  print("The code is done")
+```
+
+![[Pasted image 20261201223959.png]]
+
+---
 
 `main.py`
 
@@ -556,6 +599,108 @@ finally:
 ```
 
 ![[Pasted image 20261201125549.png]]
+
+---
+
+რა დროს გამოგვადგება `finally` ბლოკი?
+
+მარტივად რომ ვთქვათ ხსენებული ბლოკი გვჭირდება დაკავშირებული სერვისის უსაფრთხო დახურვისთვის.
+
+მაგ.: მონაცემთა ბაზასთან გავხსენით კავშირი (`connection`), ასევე ფაილებთან მუშაობისას, და ა.შ. 
+
+გავხენით კავშირი, წარმატებით დავუკავშირდით კონკრეტუ;ლ სერვისს, მუშაობის პროცესში აღიძვრა შეცდომა, პროგრამა ავარიულად მთავრდება და კავშირი რომ უსაფრთხოდ დავასრულოთ `finally`  ბლოკში ჩავწერთ შესაბამის ინსტრუქციას.
+
+წინააღმდეგ შემთხვევაში სერვისთან რჩება ღია კავშირი და შეიძლება მონაცემები დაზიანდეს.
+
+`try .. except .. else .. finally` კონსტრუქციაში ჯერ ვწერთ `try`-ს, შემდეგ `except`, `else` და ბოლოს `finally`. თუმცა, ბოლო ორი შეიძლება არც დავწეროთ.
+
+### Exception Hierarchy
+
+ბრაუზერში ავკრიფოთ `python error hierarchy`, გადავით სურათების ჩანართში და ავირჩიოთ კარგი ხარისხიანი ილუსტრაცია.
+
+![[Pasted image 20261201230150.png]]
+
+---
+
+([Python Built-in Exceptions (w3schools)](https://www.w3schools.com/python/python_ref_exceptions.asp))
+
+
+### raise from
+
+ძირითადად იყენებენ `framework`-ების შემქმნელები ბევრი შეცდომის დაჯგუფებისთვის. ჩაღრმავებას აზრი არ აქვს, უბრალოდ, თეორიის დონეზე განვიხილოთ.
+
+`main.py`
+
+```python
+# raise from
+
+try:
+  raise ArithmeticError("Something went wrong") from ZeroDivisionError("Divided by zero")
+except ArithmeticError as e:
+  # print(e)
+  print(e.__cause__)
+```
+
+![[Pasted image 20261201233331.png]]
+
+---
+
+### საკლასო დავალება
+
+#### ასაკის გამოთვლა
+
+* ***მიზანი: try-except სტრუქტურისა და ValueError შეცდომის დამუშავება.
+
+დაწერეთ კოდი, რომელიც მომხმარებელს სთხოვს შეიტანოს დაბადების წელი (`input())` და ითვლის მის ასაკს (2026 − წელი).
+
+![[Pasted image 20261202092420.png|20]]`try` ბლოკი
+* ***გადაიყვანეთ შეყვანილი მონაცემი int()-ით. გამოითვალეთ ასაკი = 2026 − დაბადების_წელი. დაბეჭდეთ ასაკი.
+
+![[Pasted image 20261202092457.png|20]]`except ValueError`
+* ***თუ მომხმარებელი წლის ნაცვლად ტექსტს (მაგ: "ათასი") შეიყვანს, დაბეჭდეთ: "გთხოვთ შეიყვანოთ მხოლოდ ციფრები!  (Please enter only digits!)"
+
+```python
+try:
+  birth_year = int(input("Please enter your birth year: "))
+
+  age = 2026 - birth_year
+except ValueError:
+  print("Please enter only digits!")
+else:
+  print(f"You are {age} old.")
+```
+
+![[Pasted image 20261202093937.png]]
+
+---
+
+#### პაროლის ვალიდაცია
+
+* ***მიზანი: raise-ის გამოყენება შეცდომის ხელოვნურად ამოსაგდებად და except-ით დაჭერა.
+
+სთხოვეთ მომხმარებელს პაროლის შეყვანა `input()`-ის საშუალებით.
+
+![[Pasted image 20261202092420.png|20]]სიგრძის შემოწმება
+* ***თუ პაროლის სიგრძე (len()) 6 სიმბოლოზე ნაკლებია, ხელოვნურად ამოაგდეთ შეცდომა: raise ValueError("პაროლი ძალიან მოკლეა! – Password is too short!").
+
+![[Pasted image 20261202092457.png|20]]`except ValueError as e`
+* ***დაიჭირეთ ეს შეცდომა except ბლოკში და დაბეჭდეთ შეტყობინება: print(e).
+
+```python
+# Password Validator
+
+try:
+  password = input("Please enter password: ")
+
+  if len(password) < 6:
+    raise ValueError("Password is too short!")
+except ValueError as e:
+  print(e)
+else:
+  print("OK!")
+```
+
+![[Pasted image 20261202094852.png]]
 
 ---
 
