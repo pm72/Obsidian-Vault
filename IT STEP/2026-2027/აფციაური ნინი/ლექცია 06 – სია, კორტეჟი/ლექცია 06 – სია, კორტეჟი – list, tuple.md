@@ -829,7 +829,7 @@ print(odds)
 
 ---
 
-#### კორტეჟის ჩართულობა – tuple comprehension
+### კორტეჟის ჩართულობა – tuple comprehension
 
 `tuple.py`
 
