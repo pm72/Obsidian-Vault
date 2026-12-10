@@ -513,7 +513,11 @@ https://create.kahoot.it/details/b91d3c51-cff5-40c5-bffb-6368f914c1e2
 
 07090721
 
-```
+
+print(bool(''))
+
+
+``` 
 
 `Output`
 ```
