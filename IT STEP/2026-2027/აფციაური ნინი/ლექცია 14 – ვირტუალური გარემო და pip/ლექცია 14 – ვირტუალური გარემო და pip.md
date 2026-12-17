@@ -1,4 +1,3 @@
-
 ## წინა ლექციის მასალის გამეორება
 
 * ***რატომ ვიყენებთ გენერატორებს?
@@ -32,8 +31,8 @@ print(list(iter_nums), "\n")
 print(next(iter_nums))
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 17
@@ -65,8 +64,8 @@ for item in nums:
   print(item)
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 17
@@ -129,8 +128,8 @@ print(next(func))       # print(4)
 print(next(func))       # n = 3   print('')
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 Starting countdown ... 
@@ -170,8 +169,8 @@ for item in func:
 print(list(func))
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 Starting countdown ... 
@@ -208,8 +207,8 @@ for item in countdown(5):
   print(item)
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 Starting countdown ... 
@@ -251,8 +250,8 @@ while i < len(nums):
   i += 1
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 17
@@ -295,8 +294,8 @@ print(acc.send(10))
 print(acc.send(5))
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 10
@@ -336,8 +335,8 @@ arr = [1, 2, "hello", [56, 21, {22, 78}, [1.56], 78], 0, .26, [True, 0, False, 1
 
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 1 2 hello 56 21 78 22 1.56 78 0 0.26 True 0 False 1 title
@@ -378,8 +377,8 @@ for item in arr:
 print(arr)
 ```
 
-`Output`
-```
+bash
+```bash
 User@DESKTOP-BLC9QHT MINGW64 /e/__lessons__/__2027__/PP-2027/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 [1, 2, 'hello', 56, 21, 78, 22, 1.56, 78, 0, 0.26, True, 0, False, 1, {'title': 'The wolf'}] 
@@ -407,8 +406,8 @@ print(sys.getsizeof(squares_list), "bytes")
 print(sys.getsizeof(squares_gen), "bytes")
 ```
 
-`Output`
-```
+`bash`
+```bash
 User@DESKTOP-BLC9QHT MINGW64 /e/__lessons__/__2027__/PP-2027/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py main.py 
 8856 bytes
@@ -469,8 +468,8 @@ sum_numbers = module_two.add(5, 7)
 print(sum_numbers)
 ```
 
-`Output`
-```
+`bash`
+```bash
 User@DESKTOP-BLC9QHT MINGW64 /e/__lessons__/__2027__/PP-2027/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py module_one.py 
 12
@@ -509,8 +508,8 @@ sum_numbers = add(5, 7)
 print(sum_numbers)
 ```
 
-`Output`
-```
+`bash`
+```bash
 User@DESKTOP-BLC9QHT MINGW64 /e/__lessons__/__2027__/PP-2027/lesson_14 (main)
 $ py module_one.py 
 12
@@ -541,8 +540,8 @@ print(sum_numbers)
 
 პროგრამამ სწორად რომ იმუშაოს საჭიორია ტერმინალში გადავიდეთ ერთი დირექტორიით ზევით (უკან)  
 
-`Output`
-```
+`bash`
+```bash
 User@DESKTOP-BLC9QHT MINGW64 /e/__lessons__/__2027__/PP-2027/lesson_14 (main)
 $ cd ..
 
@@ -592,8 +591,8 @@ div_numbers = divide(10, 5)
 print(div_numbers)
 ```
 
-`Output`
-```
+`bash`
+```bash
 User@DESKTOP-BLC9QHT MINGW64 /e/__lessons__/__2027__/PP-2027 (main)
 $ py -m lesson_14.module_one
 12
@@ -618,8 +617,8 @@ div_nums = divide(18, 5)
 print(div_nums)
 ```
 
-`Output`
-```
+`bash`
+```bash
 User@DESKTOP-BLC9QHT MINGW64 /e/__lessons__/__2027__/PP-2027 (main)
 $ py -m test_dir.main
 3.6
@@ -636,8 +635,8 @@ $
 
 მოვძებნოთ `Faker` პაკეტი და დავაინსტალიროთ. გავხსნათ ტერმინალი და ავკრიფოთ  ბრძანება:
 
-`terminal`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ $ py -m pip list
 
@@ -645,8 +644,8 @@ $ $ py -m pip list
 
 დავინახავთ დაინსტალირებულ პაკეტებს. თუ ჩამონათვალში არ არის `Faker` პაკეტი მაშინ ახალი ბრძანება დავწეროთ ან დავაკოპიროთ რასაც ვებ-გვერდზე ვხედავთ და ტერმინალში ჩავსავთ.
 
-`terminal`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ $ py -m pip install Faker
 
@@ -667,8 +666,8 @@ print(fake.last_name())
 print(fake.address())
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m lesson_14.module_one
 Tammy
@@ -695,8 +694,8 @@ print(fake.last_name())
 print(fake.address())
 ```
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m lesson_14.module_one
 Sean
@@ -716,8 +715,8 @@ $
 
 ტერმინალში ავკრიფოთ ბრძანება: `which py`, `which python` 
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ which py
 /c/WINDOWS/py
@@ -757,8 +756,8 @@ $
 
 ტერმინალში გააქტიურებულ ვირტუალურ გარემოში ავკრიფოთ ბრძანება: `wich python` და დავინახავთ პითონის ინტერპრეტატორს გამშვებ გზას ვირტუალურ გარემოსთან ერთად.
 
-`Output`
-```
+`bash`
+```bash
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ which python
@@ -783,8 +782,8 @@ print(fake.last_name())
 print(fake.address())
 ```
 
-`Output`
-```
+`bash`
+```bash
 $ py -m lesson_14.module_one
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
@@ -801,8 +800,8 @@ $
 
 `faker` მოდული დავაინსტალიროთ ჩვენს ლოკალურ გარემოში:
 
-`Output`
-```
+`bash`
+```bash
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip install faker
 Collecting faker
@@ -818,12 +817,15 @@ Resuming download faker-40.69.0-py3-none-any.whl (524 kB/2.1 MB)
 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
 Installing collected packages: tzdata, faker
 Successfully installed faker-40.69.0 tzdata-2026.6
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ 
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ 
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip list
@@ -832,6 +834,7 @@ Package Version
 Faker   40.69.0
 pip     26.3.1
 tzdata  2026.6
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ 
@@ -856,8 +859,8 @@ print(fake.address())
 print()
 ```
 
-`Output`
-```
+`bgash`
+```bash
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m lesson_14.module_one
@@ -875,8 +878,8 @@ $
 
 მოდით `mypy`-იც დავაინსტალიროთ.
 
-`Output`
-```
+`bash`
+```bash
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip install mypy
@@ -901,6 +904,7 @@ Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
 Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Installing collected packages: typing_extensions, pathspec, mypy_extensions, ast-serialize, librt, mypy
 Successfully installed ast-serialize-0.13.1 librt-0.17.0 mypy-2.5.0 mypy_extensions-1.2.0 pathspec-1.1.1 typing_extensions-4.16.0
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip list
@@ -915,6 +919,7 @@ pathspec          1.1.1
 pip               26.3.1
 typing_extensions 4.16.0
 tzdata            2026.6
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ 
@@ -924,8 +929,8 @@ $
 
 სხვა კომპიუტერში, ოპერაცილ სისტემაზე გადასატანად დაგვჭირდება კიდევ ერთი ბრძანება: `py -m pip freeze`, რომელიც მხოლოდ პითონის დაინსტალირებულ პაკეტებს გვიჩვენებს. დაახლოებით იგივეა რაც `py -m pip list`
 
-`Output`
-```
+`bash`
+```bash
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip freeze
@@ -937,6 +942,7 @@ mypy_extensions==1.2.0
 pathspec==1.1.1
 typing_extensions==4.16.0
 tzdata==2026.6
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ 
@@ -944,14 +950,16 @@ $
 
 მიღებული ჩანაწერი ჩავწეროთ ფაილში
 
-`Output`
-```
+`bash`
+```bash
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip freeze > requirements.txt
+
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
-$  
+$ 
+
 ```
 
 პროექტის მთავარ საქაღალდეში გაჩნდება ფაილი `requirements.txt`.
@@ -960,7 +968,7 @@ $
 
 ამავე პროექტში შევქმნათ სხვა ვირტუალური გარემო, მაგალითად `pm_venv`. ამ გარემოში არ გვექნება არანაირი პაკეტი. requirements.txt ფაილით დავაინსტალიროთ ყველა პაკეტი და მოდული, რაც `.venv` გარემოში გვაქვს. ვიქცევით ისე, თითქოს სხვა კომპიტერში ვართ და იქ გვინდა პროექტის გაშვება.
 
-`Output`
+`bash`
 ```bash
 (.venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
@@ -971,15 +979,18 @@ $ py -m venv .pm_venv
 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ source .pm_venv/Scripts/activate
+
 (.pm_venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip list
 Package Version
 ------- -------
 pip     25.2
+
 (.pm_venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip freeze
+
 (.pm_venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip install -r requirements.txt 
@@ -1012,6 +1023,8 @@ Successfully installed Faker-40.69.0 ast_serialize-0.13.1 librt-0.17.0 mypy-2.5.
 
 [notice] A new release of pip is available: 25.2 -> 26.3.1
 [notice] To update, run: python.exe -m pip install --upgrade pip
+
+
 (.pm_venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ python.exe -m pip install --upgrade pip
@@ -1025,6 +1038,7 @@ Installing collected packages: pip
     Uninstalling pip-25.2:
       Successfully uninstalled pip-25.2
 Successfully installed pip-26.3.1
+
 (.pm_venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip list
@@ -1039,6 +1053,7 @@ pathspec          1.1.1
 pip               26.3.1
 typing_extensions 4.16.0
 tzdata            2026.6
+
 (.pm_venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ py -m pip freeze
@@ -1050,6 +1065,7 @@ mypy_extensions==1.2.0
 pathspec==1.1.1
 typing_extensions==4.16.0
 tzdata==2026.6
+
 (.pm_venv) 
 AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 14 – ვირტუალური გარემო და pip (main)
 $ 
@@ -1073,25 +1089,6 @@ $
 ---
 
 ყველაფრი მშვენივრად მუშაობს.
-
----
-
-
-
-
-
-
-
-
-`main.py`
-```python
-
-```
-
-`bash`
-```bash
-
-```
 
 ---
 
