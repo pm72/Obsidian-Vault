@@ -204,33 +204,58 @@ Elene,22,558 20 57 41
 
 `main.py`
 ```python
+# DictReader()ობიექტი – მონაცემების წაკითხვა ფაილიდან
 
+import os, csv
+
+folder = "files\\csv"
+filename = "data2.csv"
+
+# დირექტორიის შექმნა
+os.makedirs(folder, exist_ok=True)
+filename = os.path.join(folder, filename)
+
+try:
+  with open(filename, mode='r', encoding='utf-8') as file:
+    # reader = csv.DictReader(file)
+    reader = tuple(csv.DictReader(file))
+
+    # print(reader, "\n")
+
+    head = tuple(reader[0].keys())
+
+    print(f"\n  {head[0]:<15}{head[1]:<10}{head[2]}")
+    print("-" * 41)
+
+    for row in reader:
+      # print(row)
+
+      print(f"  {row['name']:<15}{row['age']:<10}{row['phone']}")
+      print("-" * 41)
+except FileNotFoundError:
+  print(f"File '{filename}' not found")
 ```
 
 `bash`
 ```bash
+AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 15 – ფაილებთან მუშაობა და კონტექსტ-მენეჯერები (main)
+$ py main.py 
 
+  name           age       phone
+-----------------------------------------
+  Dato           25        555 80 70 50
+-----------------------------------------
+  Nika           23        595 15 18 21
+-----------------------------------------
+  Koba           27        557 98 97 96
+-----------------------------------------
+  Lika           22        599 90 95 00
+-----------------------------------------
+  Elene          22        558 20 57 41
+-----------------------------------------
+
+AD1tbilisi199@A3337-81 UCRT64 ~/Desktop/__lesson__/__PP-2027__/ლექცია 15 – ფაილებთან მუშაობა და კონტექსტ-მენეჯერები (main)
+$ 
 ```
 
 ---
-
-
-
-
-
-
-
-
-
-`main.py`
-```python
-
-```
-
-`bash`
-```bash
-
-```
-
----
-
